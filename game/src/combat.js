@@ -9,7 +9,7 @@ let uidCounter = 1;
 
 export function makeEnemy(run, defId, floor) {
   const def = ENEMY_BY_ID[defId];
-  const scale = 1 + floor * 0.035;
+  const scale = 1 + floor * 0.02;
   const hp = Math.round(run.rng.int(def.hp[0], def.hp[1]) * (def.tier === 'boss' ? 1 : scale));
   const enemy = {
     uid: `e${uidCounter++}`,
@@ -36,13 +36,18 @@ export function newCombat(run, enemyIds, kind) {
     enemies: enemyIds.map((id) => makeEnemy(run, id, run.floor)),
     drawPile: run.rng.shuffle(run.deck.map((e) => ({ ...e, uid: `c${uidCounter++}` }))),
     hand: [], discardPile: [], exhaustPile: [],
-    energy: 0, maxEnergy: 3,
-    block: run.relics.includes('anchorchain') ? 8 : 0,
-    str: run.relics.includes('pearlheart') ? 1 : 0,
+    energy: 0, maxEnergy: 3 + (run.relics.includes('deepbattery') ? 1 : 0),
+    block: (run.relics.includes('anchorchain') ? 8 : 0) + (run.relics.includes('mirrorplate') ? 4 : 0),
+    str: (run.relics.includes('pearlheart') ? 1 : 0) + (run.relics.includes('mirrorplate') ? 1 : 0),
     weak: 0, vuln: 0, poison: 0,
     powers: {}, cardsThisTurn: 0, firstAttackUsed: false,
     over: false, won: false, log: [],
   };
+  for (const e of combat.enemies) {
+    if (run.relics.includes('sirencharm')) e.weak += 1;
+    if (run.relics.includes('venomcrown')) e.poison += 4;
+    if (run.relics.includes('abyssaleye')) e.vuln += 1;
+  }
   return combat;
 }
 
@@ -71,9 +76,14 @@ export function startPlayerTurn(run, combat, fx) {
   const keepBlock = run.relics.includes('tideclock') ? Math.min(combat.block, 6) : 0;
   combat.block = combat.turn === 1 ? combat.block : keepBlock;
   if (combat.powers.secondskin) combat.block += combat.powers.secondskin;
+  if (run.relics.includes('ironboots')) combat.block += 5;
+  if (combat.powers.regen) { run.hp = Math.min(run.maxHp, run.hp + combat.powers.regen); fx?.float?.('hero', `💚 +${combat.powers.regen}`, 'float-heal'); }
+  if (combat.powers.interest) { run.gold += combat.powers.interest; run.stats.goldEarned += combat.powers.interest; }
+  if (run.relics.includes('pearlengine')) { run.gold += 6; run.stats.goldEarned += 6; }
+  if (combat.powers.storm) for (const e of livingEnemies(combat)) damageEnemy(run, combat, e, combat.powers.storm, fx);
   combat.energy = combat.maxEnergy + (combat.powers.ironlung ? 1 : 0);
   if (run.relics.includes('recycler') && combat.turn % 3 === 0) combat.energy += 1;
-  let draw = 5;
+  let draw = 5 + (run.relics.includes('cardsharp') ? 1 : 0);
   if (combat.turn === 1 && run.relics.includes('compass')) draw += 1;
   drawCards(run, combat, draw, fx);
   logLine(combat, `— Turn ${combat.turn}: your move, diver.`);
@@ -108,6 +118,8 @@ export function damageEnemy(run, combat, enemy, amount, fx, { piercing = false }
     fx?.sound?.('enemyDie');
     fx?.float?.(enemy.uid, '💀', 'float-big');
     logLine(combat, `${enemy.name} sinks into the dark.`);
+    if (run.relics.includes('bloodpearl')) run.hp = Math.min(run.maxHp, run.hp + 2);
+    if (run.relics.includes('goldenhook')) { run.gold += 12; run.stats.goldEarned += 12; }
   }
   return remaining;
 }
@@ -134,8 +146,14 @@ function livingEnemies(combat) {
   return combat.enemies.filter((e) => !e.dead);
 }
 
-export function canPlay(combat, entry) {
-  return !combat.over && cardDef(entry).cost <= combat.energy;
+export function effectiveCost(run, combat, entry) {
+  if (run.relics.includes('stormlantern') && combat.cardsThisTurn === 0) return 0;
+  return cardDef(entry).cost;
+}
+
+export function canPlay(combat, entry, run = null) {
+  const cost = run ? effectiveCost(run, combat, entry) : cardDef(entry).cost;
+  return !combat.over && cost <= combat.energy;
 }
 
 // Play hand[index] at targetUid (or null). Returns false if illegal.
@@ -143,13 +161,14 @@ export function playCard(run, combat, index, targetUid, fx) {
   const entry = combat.hand[index];
   if (!entry) return false;
   const def = cardDef(entry);
-  if (def.cost > combat.energy || combat.over) return false;
+  const cost = effectiveCost(run, combat, entry);
+  if (cost > combat.energy || combat.over) return false;
   const targets = def.target === 'all' ? livingEnemies(combat)
     : def.target === 'enemy' ? livingEnemies(combat).filter((e) => e.uid === targetUid)
     : [];
   if (def.target === 'enemy' && targets.length === 0) return false;
 
-  combat.energy -= def.cost;
+  combat.energy -= cost;
   combat.hand.splice(index, 1);
   combat.cardsThisTurn++;
   run.stats.cardsPlayed++;
@@ -164,7 +183,8 @@ export function playCard(run, combat, index, targetUid, fx) {
     const hits = f.hits || 1;
     for (const target of targets) {
       for (let h = 0; h < hits && !target.dead; h++) {
-        const base = f.dmgPerBlock ? combat.block : f.dmg + (h === 0 ? bonus : 0);
+        const base = f.dmgPerBlock ? combat.block
+          : f.dmg + (h === 0 ? bonus : 0) + (f.dmgIfPoisoned && target.poison > 0 ? f.dmgIfPoisoned : 0);
         damageEnemy(run, combat, target, attackDamage(base, combat, target), fx);
         fx?.sound?.(base >= 14 ? 'bigHit' : 'hit');
       }
@@ -180,6 +200,10 @@ export function playCard(run, combat, index, targetUid, fx) {
   if (f.str) { combat.str += f.str; fx?.float?.('hero', `💪 +${f.str}`, 'float-status'); fx?.sound?.('power'); }
   if (f.energy) { combat.energy += f.energy; fx?.float?.('hero', `⚡ +${f.energy}`, 'float-energy'); }
   if (f.heal) { run.hp = Math.min(run.maxHp, run.hp + f.heal); fx?.float?.('hero', `💚 +${f.heal}`, 'float-heal'); fx?.sound?.('heal'); }
+  if (f.drain) { run.hp = Math.min(run.maxHp, run.hp + f.drain); fx?.float?.('hero', `🩸 +${f.drain}`, 'float-heal'); }
+  if (f.gold) { run.gold += f.gold; run.stats.goldEarned += f.gold; fx?.float?.('hero', `🦪 +${f.gold}`, 'float-energy'); }
+  if (f.poisonAll) for (const t of livingEnemies(combat)) applyPoison(run, t, f.poisonAll, fx);
+  if (f.blockPerEnemy) { const b = f.blockPerEnemy * livingEnemies(combat).length; combat.block += b; fx?.float?.('hero', `🛡️ +${b}`, 'float-block'); }
   if (f.power) {
     combat.powers[f.power] = f.powerValue || 4;
     fx?.float?.('hero', '✨ POWER', 'float-status');
@@ -218,12 +242,21 @@ export function enemyAct(run, combat, enemy, fx) {
     if (enemy.dead) { checkCombatEnd(run, combat, fx); return; }
   }
   enemy.block = 0;
+  if (enemy.tier === 'boss' && !enemy.enraged && enemy.hp <= enemy.maxHp / 2) {
+    enemy.enraged = true;
+    enemy.str += 3;
+    enemy.block += 16;
+    logLine(combat, '👑 PHASE 2 — the Mother of Pearls cracks open, furious!');
+    fx?.float?.(enemy.uid, '👑 ENRAGED', 'float-big');
+    fx?.shake?.();
+  }
   const move = enemy.intent;
   if (move.kind === 'attack') {
     const hits = move.hits || 1;
     for (let h = 0; h < hits; h++) {
       damagePlayer(run, combat, attackDamage(move.dmg, enemy, combat), fx);
-      if (run.relics.includes('plating')) damageEnemy(run, combat, enemy, 3, fx, { piercing: true });
+      const thorns = (run.relics.includes('plating') ? 3 : 0) + (combat.powers.barnacle || 0);
+      if (thorns) damageEnemy(run, combat, enemy, thorns, fx, { piercing: true });
       if (enemy.dead || run.hp <= 0) break;
     }
     logLine(combat, `${enemy.name} hits you${hits > 1 ? ` ${hits} times` : ''}.`);
@@ -283,7 +316,12 @@ export function endPlayerTurn(run, combat, fx) {
 
 export function checkCombatEnd(run, combat, fx) {
   if (combat.over) return;
-  if (run.hp <= 0) {
+  if (run.hp <= 0 && run.relics.includes('phoenixfeather') && !run.phoenixUsed) {
+    run.phoenixUsed = true;
+    run.hp = 20;
+    logLine(combat, '🪶 The Phoenix Feather burns — you refuse to drown!');
+    fx?.float?.('hero', '🪶 REVIVED', 'float-big');
+  } else if (run.hp <= 0) {
     run.hp = 0;
     combat.over = true;
     combat.won = false;
@@ -303,6 +341,9 @@ export function usePotion(run, combat, potion, fx) {
   if (f.block) { combat.block += f.block; fx?.float?.('hero', `🛡️ +${f.block}`, 'float-block'); fx?.sound?.('block'); }
   if (f.draw) drawCards(run, combat, f.draw, fx);
   if (f.poisonAll) for (const e of livingEnemies(combat)) applyPoison(run, e, f.poisonAll, fx);
+  if (f.vulnAll) for (const e of livingEnemies(combat)) e.vuln += f.vulnAll;
+  if (f.str) combat.str += f.str;
+  if (f.gold) { run.gold += f.gold; run.stats.goldEarned += f.gold; }
   if (f.dmgAll) for (const e of livingEnemies(combat)) damageEnemy(run, combat, e, f.dmgAll, fx);
   logLine(combat, `You drink ${potion.name}.`);
   checkCombatEnd(run, combat, fx);

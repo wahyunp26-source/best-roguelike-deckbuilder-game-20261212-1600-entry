@@ -5,15 +5,21 @@
 import { Rng } from './rng.js';
 import { starterDeck, REWARD_POOL, RELICS, POTIONS } from './cards.js';
 
-export const FLOORS = 12; // rows of rooms, then the Vault itself
+export const FLOORS = 15; // 3 acts × 5 rows of rooms, then the Vault itself
+export const ACTS = [
+  { name: 'ACT I — THE SUNLIT WRECKS', depth: '0–600 m', icon: '☀️' },
+  { name: 'ACT II — THE DROWNED BANK', depth: '600–1,200 m', icon: '🏦' },
+  { name: 'ACT III — THE TRENCH OF TEETH', depth: '1,200–1,560 m', icon: '🦷' },
+];
+export const actForRow = (row) => ACTS[Math.min(2, Math.floor(row / 5))];
 
 export function newRun(seedText) {
   const rng = new Rng(seedText);
   return {
     seed: seedText,
     rng,
-    hp: 72,
-    maxHp: 72,
+    hp: 82,
+    maxHp: 82,
     gold: 55,
     deck: starterDeck(),
     relics: [],
@@ -72,9 +78,12 @@ export function generateMap(rng) {
     for (const node of rows[row]) node.type = roomType(rng, row);
   }
   // Guaranteed landmarks so every descent has a shape.
-  rows[5][rng.int(0, rows[5].length - 1)].type = 'treasure';
+  rows[4][rng.int(0, rows[4].length - 1)].type = 'treasure'; // end of Act I
   rows[6][rng.int(0, rows[6].length - 1)].type = 'shop';
   rows[8][rng.int(0, rows[8].length - 1)].type = 'elite';
+  rows[9][rng.int(0, rows[9].length - 1)].type = 'treasure'; // end of Act II
+  rows[11][rng.int(0, rows[11].length - 1)].type = 'shop';
+  rows[12][rng.int(0, rows[12].length - 1)].type = 'elite';
   for (const node of rows[FLOORS - 1]) node.type = 'rest'; // breathe before the Vault
 
   return { rows, bossId: boss.id, byId: Object.fromEntries(rows.flat().map((n) => [n.id, n])) };
@@ -185,6 +194,51 @@ export const EVENTS = [
       { label: 'Ring it once', desc: 'Upgrade a random card. Lose 5 HP.', outcome: { upgradeRandom: true, hp: -5, text: 'The note rolls down the trench like a slow wave. Your gear hums in sympathy.' } },
       { label: 'Ring it thrice', desc: 'Gain a rare card. Take 12 damage.', outcome: { rareCard: true, hp: -12, text: 'The answer is immediate, enormous, and — mercifully — only curious.' } },
       { label: 'Touch it gently', desc: 'Heal 9 HP.', outcome: { heal: 9, text: 'A single soft tone, like the sea clearing its throat.' } },
+    ],
+  },
+  {
+    id: 'casino', icon: '🎰', title: 'The Sunken Casino',
+    text: 'A roulette wheel the size of a carriage, still spinning after a century. A brass plaque reads: THE HOUSE ALWAYS SINKS. Chips are pearls. The croupier is a crab in a bow tie.',
+    choices: [
+      { label: 'Bet 40 pearls on black', desc: '50%: gain 120 pearls. 50%: lose 40.', outcome: { gamble: true, text: '' } },
+      { label: 'Pocket a lucky chip', desc: 'Gain a random tonic.', outcome: { potion: true, text: 'The crab pretends not to notice. Professional courtesy.' } },
+      { label: 'Watch one spin', desc: 'Upgrade a random card.', outcome: { upgradeRandom: true, text: 'The wheel teaches you something about timing. Everything clicks.' } },
+    ],
+  },
+  {
+    id: 'library', icon: '📚', title: 'The Drowned Library',
+    text: 'Shelves of ledgers, charts and love letters, all perfectly preserved in oilskin. One volume glows faintly: THE COMPLETE SALVAGE MANUAL, annotated in three hands.',
+    choices: [
+      { label: 'Study the manual', desc: 'Gain a random card. Heal 5 HP.', outcome: { card: true, heal: 5, text: 'Chapter one: breathe. Chapter two: everything else.' } },
+      { label: 'Read the love letters', desc: 'Heal 14 HP.', outcome: { heal: 14, text: 'Someone waited on a pier for forty years. You surface in your heart, briefly.' } },
+      { label: 'Sell the charts', desc: 'Gain 65 pearls.', outcome: { gold: [65, 65], text: 'The Shell Market pays well for other people\'s shortcuts.' } },
+    ],
+  },
+  {
+    id: 'forge', icon: '⚒️', title: 'The Vent Forge',
+    text: 'A blacksmith\'s anvil bolted over a hydrothermal vent, hammer still warm. A sign, hammered flat: ONE UPGRADE. NO REFUNDS. NO QUESTIONS.',
+    choices: [
+      { label: 'Forge your gear', desc: 'Upgrade a random card. Lose 6 HP.', outcome: { upgradeRandom: true, hp: -6, text: 'Sparks rise like reverse snow. Your kit hums, sharper.' } },
+      { label: 'Quench in the vent', desc: 'Gain 8 Max HP.', outcome: { maxHp: 8, text: 'The heat rewires something in your ribs. Sturdier now.' } },
+      { label: 'Take the spare hammer', desc: 'Gain a random relic.', outcome: { relic: true, text: 'It fits your rig like it was always yours. Perhaps it was.' } },
+    ],
+  },
+  {
+    id: 'choir', icon: '🎶', title: 'The Siren Choir',
+    text: 'Five silhouettes on a ridge of wreckage, singing in harmony so beautiful your compass spins. They wave you closer, smiling with too many teeth.',
+    choices: [
+      { label: 'Sing along', desc: 'Gain a rare card. Lose 10 HP.', outcome: { rareCard: true, hp: -10, text: 'Your voice cracks. Theirs does not. The song stays in your deck.' } },
+      { label: 'Plug your ears, swim past', desc: 'Gain 50 pearls.', outcome: { gold: [50, 50], text: 'Pearls litter the ridge — offerings from less careful divers.' } },
+      { label: 'Offer a tonic', desc: 'Heal 16 HP.', outcome: { heal: 16, text: 'They accept with a bow and sing your wounds closed.' } },
+    ],
+  },
+  {
+    id: 'vaultdoor', icon: '🚪', title: 'A Door With No Wall',
+    text: 'A bank vault door stands alone on the silt, slightly ajar, light leaking from the seam. Behind it: either treasure, or the reason the bank drowned.',
+    choices: [
+      { label: 'Open it wide', desc: 'Gain a random relic. Take 11 damage.', outcome: { relic: true, hp: -11, text: 'Both, as it turns out. You keep the treasure. The other thing keeps a bite.' } },
+      { label: 'Peek through the seam', desc: 'Gain 80 pearls.', outcome: { gold: [80, 80], text: 'A shelf of pearl sacks, just within arm\'s reach. Just.' } },
+      { label: 'Knock politely', desc: 'Heal 10 HP.', outcome: { heal: 10, text: 'Something knocks back, twice, and the current turns kind.' } },
     ],
   },
 ];

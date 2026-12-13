@@ -57,6 +57,47 @@ export const CARDS = [
   C('grasp', 'Trench Grasp', 2, 'attack', 'rare', 'enemy', 'claw', 240, { dmg: 17, weak: 2 }, { fx: { dmg: 21, weak: 3 } }),
   C('glasscannon', 'Glass Cannon', 2, 'attack', 'rare', 'enemy', 'cannon', 190, { dmg: 4, hits: 4 }, { fx: { dmg: 5 } }),
   C('vaultkey', 'Vault Key', 1, 'power', 'rare', 'none', 'key', 45, { power: 'vaultkey', note: 'Whenever you play 3 cards in a turn, draw 2.' }, { cost: 0 }),
+
+  // ---- v2 expansion: three acts of new salvage (73 cards total) ----
+  // Act I — the Sunlit Wrecks
+  C('gullwing', 'Gullwing Slash', 1, 'attack', 'common', 'enemy', 'knife', 55, { dmg: 7, draw: 1 }, { fx: { dmg: 10 } }),
+  C('tidepool', 'Tidepool Guard', 1, 'skill', 'common', 'none', 'shell', 175, { block: 6, heal: 2 }, { fx: { block: 9, heal: 3 } }),
+  C('rustspike', 'Rust Spike', 0, 'attack', 'common', 'enemy', 'spike', 25, { dmg: 4, exhaust: true }, { fx: { dmg: 7 } }),
+  C('ropeburn', 'Rope Burn', 1, 'attack', 'common', 'enemy', 'line', 30, { dmg: 5, weak: 1, vuln: 1 }, { fx: { dmg: 8 } }),
+  C('sardine', 'Sardine School', 1, 'attack', 'common', 'all', 'wave', 195, { dmg: 4, aoe: true, draw: 1 }, { fx: { dmg: 6 } }),
+  C('buoy', 'Signal Buoy', 0, 'skill', 'common', 'none', 'lantern', 45, { energy: 1, exhaust: true }, { fx: { draw: 1 } }),
+  C('driftwood', 'Driftwood Wall', 2, 'skill', 'common', 'none', 'weight', 95, { block: 13 }, { fx: { block: 17 } }),
+  C('crabclaw', 'Crab Claw', 1, 'attack', 'common', 'enemy', 'claw', 15, { dmg: 6, block: 4 }, { fx: { dmg: 9, block: 6 } }),
+  C('foam', 'Foam Screen', 1, 'skill', 'common', 'none', 'cloud', 190, { block: 5, draw: 1 }, { fx: { block: 8 } }),
+  C('lure', 'False Lure', 1, 'skill', 'common', 'enemy', 'lantern', 280, { vuln: 2 }, { fx: { vuln: 3 } }),
+  C('saltbite', 'Salt Bite', 1, 'attack', 'common', 'enemy', 'shard', 160, { dmg: 6, poison: 2 }, { fx: { dmg: 8, poison: 4 } }),
+  C('pocketair', 'Pocket Air', 0, 'skill', 'common', 'none', 'bubble', 185, { block: 4, exhaust: true }, { fx: { block: 7 } }),
+  // Act II — the Drowned Bank
+  C('ledgerblade', 'Ledger Blade', 1, 'attack', 'uncommon', 'enemy', 'knife', 45, { dmg: 8, gold: 6 }, { fx: { dmg: 11, gold: 10 } }),
+  C('vaultslam', 'Vault Slam', 2, 'attack', 'uncommon', 'enemy', 'weight', 40, { dmg: 14, weak: 1 }, { fx: { dmg: 18 } }),
+  C('interest', 'Compound Interest', 1, 'power', 'uncommon', 'none', 'pearl', 50, { power: 'interest', powerValue: 4, note: 'At the start of your turn, gain 4 pearls.' }, { fx: { powerValue: 7, note: 'At the start of your turn, gain 7 pearls.' } }),
+  C('audit', 'Deep Audit', 1, 'skill', 'uncommon', 'enemy', 'sonar', 210, { vuln: 2, draw: 2, exhaust: true }, { fx: { draw: 3 } }),
+  C('coinshower', 'Coin Shower', 1, 'attack', 'uncommon', 'all', 'pearl', 48, { dmg: 5, aoe: true, gold: 8 }, { fx: { dmg: 7, gold: 12 } }),
+  C('safecracker', 'Safecracker', 2, 'attack', 'uncommon', 'enemy', 'key', 35, { dmg: 12, draw: 2 }, { fx: { dmg: 16 } }),
+  C('barnaclearmor', 'Barnacle Armour', 1, 'power', 'uncommon', 'none', 'shell', 140, { power: 'barnacle', powerValue: 3, note: 'Attackers take 3 damage back.' }, { fx: { powerValue: 5, note: 'Attackers take 5 damage back.' } }),
+  C('inkcontract', 'Ink Contract', 0, 'skill', 'uncommon', 'enemy', 'ink', 265, { poison: 6, exhaust: true }, { fx: { poison: 10 } }),
+  C('tellertrap', 'Teller Trap', 1, 'skill', 'uncommon', 'all', 'net', 150, { weakAll: 1, vulnAll: 1 }, { fx: { weakAll: 2 } }),
+  C('goldrush', 'Gold Rush', 1, 'skill', 'uncommon', 'none', 'magnet', 50, { energy: 1, draw: 1, gold: 5 }, { fx: { draw: 2 } }),
+  C('pearlguard', 'Pearl Guard', 1, 'skill', 'uncommon', 'none', 'shield', 320, { blockPerEnemy: 4 }, { fx: { blockPerEnemy: 6 } }),
+  C('drainpipe', 'Drainpipe', 1, 'attack', 'uncommon', 'enemy', 'hook', 120, { dmg: 7, drain: 4 }, { fx: { dmg: 10, drain: 6 } }),
+  // Act III — the Trench of Teeth
+  C('abyssalmaw', 'Abyssal Maw', 2, 'attack', 'rare', 'enemy', 'claw', 350, { dmg: 16, drain: 8 }, { fx: { dmg: 21, drain: 11 } }),
+  C('trenchquake', 'Trenchquake', 3, 'attack', 'rare', 'all', 'bomb', 20, { dmg: 16, aoe: true, weakAll: 2 }, { fx: { dmg: 21 } }),
+  C('regenrig', 'Regeneration Rig', 1, 'power', 'rare', 'none', 'heart', 130, { power: 'regen', powerValue: 3, note: 'Heal 3 HP at the start of every turn.' }, { fx: { powerValue: 5, note: 'Heal 5 HP at the start of every turn.' } }),
+  C('venomcascade', 'Venom Cascade', 2, 'skill', 'rare', 'all', 'vial', 110, { poisonAll: 7 }, { fx: { poisonAll: 11 } }),
+  C('executioner', 'Trench Executioner', 2, 'attack', 'rare', 'enemy', 'harpoon', 0, { dmg: 13, dmgIfPoisoned: 13 }, { fx: { dmg: 17, dmgIfPoisoned: 17 } }),
+  C('stormcell', 'Storm Cell', 1, 'power', 'rare', 'none', 'gauge', 200, { power: 'storm', powerValue: 4, note: 'At the start of your turn, deal 4 damage to ALL enemies.' }, { fx: { powerValue: 7, note: 'At the start of your turn, deal 7 damage to ALL enemies.' } }),
+  C('mirrorcurrent', 'Mirror Current', 1, 'skill', 'rare', 'none', 'current', 190, { block: 8, energy: 1, draw: 1 }, { fx: { block: 12 } }),
+  C('krakenarm', 'Kraken Arm', 2, 'attack', 'rare', 'enemy', 'claw', 275, { dmg: 6, hits: 3, weak: 1 }, { fx: { dmg: 8 } }),
+  C('pearlcrown', 'Pearl Crown', 2, 'power', 'rare', 'none', 'pearl', 45, { str: 2, power: 'interest', powerValue: 6, note: 'At the start of your turn, gain 6 pearls.' }, { fx: { str: 3 } }),
+  C('lastharpoon', 'The Last Harpoon', 3, 'attack', 'rare', 'enemy', 'harpoon', 190, { dmg: 28, exhaust: true }, { fx: { dmg: 38 } }),
+  C('siren', 'Siren Song', 1, 'skill', 'rare', 'all', 'sonar', 300, { weakAll: 3, vulnAll: 1, exhaust: true }, { cost: 0 }),
+  C('phoenixkelp', 'Phoenix Kelp', 1, 'skill', 'rare', 'none', 'kelp', 20, { heal: 12, draw: 1, exhaust: true }, { fx: { heal: 18 } }),
 ];
 
 export const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
@@ -92,6 +133,11 @@ export function describeCard(def) {
   if (f.energy) lines.push(`Gain ${f.energy} Air.`);
   if (f.draw) lines.push(`Draw ${f.draw} card${f.draw > 1 ? 's' : ''}.`);
   if (f.heal) lines.push(`Heal ${f.heal} HP.`);
+  if (f.drain) lines.push(`Heal ${f.drain} HP.`);
+  if (f.gold) lines.push(`Gain ${f.gold} pearls.`);
+  if (f.poisonAll) lines.push(`Apply ${f.poisonAll} Venom to ALL.`);
+  if (f.blockPerEnemy) lines.push(`Gain ${f.blockPerEnemy} Block per enemy.`);
+  if (f.dmgIfPoisoned) lines.push(`+${f.dmgIfPoisoned} damage if the target is Venomed.`);
   if (f.exhaust) lines.push('Exhaust.');
   return lines;
 }
@@ -118,6 +164,18 @@ export const RELICS = [
   { id: 'anchorchain', name: 'Anchor Chain', icon: '⚓', text: 'Start each fight with 8 Block.' },
   { id: 'pearlheart', name: 'Pearl Heart', icon: '🤍', text: 'Start each fight with 1 Strength.' },
   { id: 'tideclock', name: 'Tide Clock', icon: '🕰️', text: 'At the end of your turn, keep up to 6 Block.' },
+  { id: 'stormlantern', name: 'Storm Lantern', icon: '🔦', text: 'Your first card each turn costs 0 Air.' },
+  { id: 'bloodpearl', name: 'Blood Pearl', icon: '🩸', text: 'Heal 2 HP whenever an enemy dies.' },
+  { id: 'goldenhook', name: 'Golden Hook', icon: '🪝', text: 'Gain 12 pearls whenever an enemy dies.' },
+  { id: 'deepbattery', name: 'Deep Battery', icon: '🔋', text: '+1 max Air every fight.' },
+  { id: 'mirrorplate', name: 'Mirror Plate', icon: '🪞', text: 'Start each fight with 4 Block and 1 Strength.' },
+  { id: 'sirencharm', name: 'Siren Charm', icon: '🧜', text: 'All enemies start each fight with 1 Weak.' },
+  { id: 'venomcrown', name: 'Venom Crown', icon: '👑', text: 'All enemies start each fight with 4 Venom.' },
+  { id: 'phoenixfeather', name: 'Phoenix Feather', icon: '🪶', text: 'The first time you would die each dive, heal to 20 HP instead.' },
+  { id: 'cardsharp', name: 'Cardsharp Gloves', icon: '🧤', text: 'Draw 1 extra card every turn.' },
+  { id: 'ironboots', name: 'Iron Boots', icon: '🥾', text: 'Gain 5 Block at the start of every turn.' },
+  { id: 'pearlengine', name: 'Pearl Engine', icon: '⚙️', text: 'Gain 6 pearls at the start of every turn.' },
+  { id: 'abyssaleye', name: 'Abyssal Eye', icon: '👁️', text: 'All enemies start each fight with 1 Exposed.' },
 ];
 export const RELIC_BY_ID = Object.fromEntries(RELICS.map((r) => [r.id, r]));
 
@@ -129,6 +187,10 @@ export const POTIONS = [
   { id: 'blast', name: 'Blast Charge', icon: '💥', text: 'Deal 16 damage to ALL enemies.', fx: { dmgAll: 16 } },
   { id: 'iron', name: 'Iron Tonic', icon: '🧲', text: 'Gain 14 Block.', fx: { block: 14 } },
   { id: 'swift', name: 'Swift Draught', icon: '🌊', text: 'Draw 3 cards.', fx: { draw: 3 } },
+  { id: 'rage', name: 'Rage Serum', icon: '🔥', text: 'Gain 2 Strength.', fx: { str: 2 } },
+  { id: 'ghost', name: 'Ghost Water', icon: '👻', text: 'Gain 20 Block.', fx: { block: 20 } },
+  { id: 'pearljuice', name: 'Pearl Juice', icon: '🧃', text: 'Gain 40 pearls and draw 2 cards.', fx: { gold: 40, draw: 2 } },
+  { id: 'doom', name: 'Doom Flask', icon: '💀', text: 'Apply 6 Venom and 2 Exposed to ALL enemies.', fx: { poisonAll: 6, vulnAll: 2 } },
 ];
 export const POTION_BY_ID = Object.fromEntries(POTIONS.map((p) => [p.id, p]));
 

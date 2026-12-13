@@ -39,6 +39,31 @@ export const ENEMIES = [
     { kind: 'attack', dmg: 5 }, { kind: 'attack', dmg: 4, hits: 2 },
   ]),
 
+  E('urchin', 'Spine Urchin', [24, 30], 'normal', 0.9, [
+    { kind: 'block', block: 8 }, { kind: 'attack', dmg: 6, hits: 2 },
+  ]),
+  E('seahorse', 'War Seahorse', [32, 40], 'normal', 1.0, [
+    { kind: 'attack', dmg: 10 }, { kind: 'debuff', vuln: 1, label: 'Trumpet Blast' }, { kind: 'attack', dmg: 7, hits: 2 },
+  ]),
+  E('teller', 'Drowned Teller', [36, 44], 'normal', 1.05, [
+    { kind: 'debuff', weak: 1, label: 'Overdraft Fee' }, { kind: 'attack', dmg: 11 }, { kind: 'buff', str: 2, label: 'Collects Interest' },
+  ]),
+  E('vaultguard', 'Vault Guard', [52, 62], 'normal', 1.15, [
+    { kind: 'block', block: 14 }, { kind: 'attack', dmg: 14 }, { kind: 'attack', dmg: 9, block: 8 },
+  ]),
+  E('lanternshark', 'Lantern Shark', [44, 54], 'normal', 1.2, [
+    { kind: 'attack', dmg: 13 }, { kind: 'attack', dmg: 6, hits: 3 }, { kind: 'idle', label: 'Circling in the dark…' },
+  ]),
+  E('pearlthief', 'Pearl Thief', [28, 36], 'normal', 0.95, [
+    { kind: 'attack', dmg: 8 }, { kind: 'debuff', poison: 2, label: 'Numbing Dart' }, { kind: 'attack', dmg: 12 },
+  ]),
+  E('trenchworm', 'Trench Worm', [58, 70], 'normal', 1.25, [
+    { kind: 'attack', dmg: 15 }, { kind: 'debuff', poison: 4, label: 'Acid Spit' }, { kind: 'block', block: 10 },
+  ]),
+  E('siren', 'Trench Siren', [38, 46], 'normal', 1.05, [
+    { kind: 'debuff', weak: 2, label: 'Siren Song' }, { kind: 'attack', dmg: 9, hits: 2 }, { kind: 'buff', str: 2, label: 'Voice Rises' },
+  ]),
+
   // ---- elites: bigger, meaner patterns, a relic for your trouble ----
   E('captain', 'The Drowned Captain', [88, 98], 'elite', 1.35, [
     { kind: 'attack', dmg: 14 }, { kind: 'debuff', weak: 2, label: "Captain's Order" },
@@ -50,6 +75,19 @@ export const ENEMIES = [
   E('leviathancalf', 'Pale Leviathan Calf', [95, 108], 'elite', 1.45, [
     { kind: 'attack', dmg: 18 }, { kind: 'idle', label: 'Circling…' }, { kind: 'attack', dmg: 9, hits: 2 },
     { kind: 'debuff', vuln: 2, label: 'Sonar Shriek' },
+  ]),
+
+  E('kraken', 'Young Kraken', [110, 125], 'elite', 1.5, [
+    { kind: 'attack', dmg: 8, hits: 3 }, { kind: 'debuff', weak: 2, label: 'Crushing Grip' },
+    { kind: 'attack', dmg: 20 }, { kind: 'block', block: 14 },
+  ]),
+  E('banker', 'The First Banker', [100, 112], 'elite', 1.4, [
+    { kind: 'buff', str: 3, label: 'Forecloses' }, { kind: 'attack', dmg: 16 },
+    { kind: 'debuff', vuln: 2, label: 'Calls the Loan' }, { kind: 'attack', dmg: 9, hits: 3 },
+  ]),
+  E('anglerking', 'Angler King', [118, 132], 'elite', 1.55, [
+    { kind: 'summon', summon: 'hatchet', label: 'Calls the school' }, { kind: 'attack', dmg: 19 },
+    { kind: 'debuff', poison: 4, label: 'Venom Lantern' }, { kind: 'attack', dmg: 10, hits: 2 },
   ]),
 
   // ---- the boss at the bottom of the vault ----
@@ -65,10 +103,10 @@ export const ENEMY_BY_ID = Object.fromEntries(ENEMIES.map((e) => [e.id, e]));
 // Encounter tables by depth: early floors are gentle, the deep is not.
 export function encounterFor(rng, floor, kind) {
   if (kind === 'boss') return ['mother'];
-  if (kind === 'elite') return [rng.pick(['captain', 'turtle', 'leviathancalf'])];
-  const early = [['eel'], ['jelly', 'jelly'], ['hatchet', 'hatchet', 'hatchet'], ['crab'], ['squid']];
-  const mid = [['angler', 'eel'], ['isopod'], ['wraith', 'jelly'], ['gulper'], ['crab', 'hatchet'], ['mimic']];
-  const deep = [['angler', 'squid'], ['isopod', 'eel'], ['gulper', 'wraith'], ['mimic', 'jelly'], ['wraith', 'wraith'], ['isopod', 'crab']];
+  if (kind === 'elite') return [rng.pick(['captain', 'turtle', 'leviathancalf', 'kraken', 'banker', 'anglerking'])];
+  const early = [['eel'], ['jelly', 'jelly'], ['hatchet', 'hatchet', 'hatchet'], ['crab'], ['squid'], ['urchin', 'hatchet'], ['seahorse']];
+  const mid = [['angler', 'eel'], ['isopod'], ['wraith', 'jelly'], ['gulper'], ['crab', 'hatchet'], ['mimic'], ['teller', 'pearlthief'], ['vaultguard'], ['seahorse', 'urchin']];
+  const deep = [['angler', 'squid'], ['isopod', 'eel'], ['gulper', 'wraith'], ['mimic', 'jelly'], ['wraith', 'wraith'], ['isopod', 'crab'], ['lanternshark'], ['trenchworm'], ['siren', 'wraith'], ['vaultguard', 'teller']];
   const table = floor <= 3 ? early : floor <= 7 ? mid : deep;
   return rng.pick(table);
 }

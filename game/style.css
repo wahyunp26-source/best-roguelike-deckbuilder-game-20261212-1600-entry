@@ -320,6 +320,14 @@ h1.display { font-family: Georgia, "Palatino Linotype", serif; font-weight: 800;
 .legend i { width: 34px; height: 34px; flex: none; display: grid; place-items: center; font-size: 18px; font-style: normal;
   border-radius: 50%; background: rgba(10,34,54,.9); border: 2px solid var(--panel-edge); }
 .map-tip { margin-top: 22px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.act-list { margin-top: 20px; display: flex; flex-direction: column; gap: 7px; }
+.act-list span { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: #7fa3ba;
+  border: 1px solid #1e4a66; border-radius: 10px; padding: 7px 11px; display: flex; justify-content: space-between; gap: 8px; }
+.act-list span small { color: #5d8299; font-weight: 600; }
+.act-list span.act-now { color: #ffd166; border-color: #8a6a2a; background: rgba(255,209,102,.08); }
+.act-band { position: absolute; left: 8px; transform: translateY(-50%); z-index: 1; pointer-events: none;
+  font-size: 11px; font-weight: 900; letter-spacing: .14em; color: rgba(159,216,232,.75);
+  text-shadow: 0 2px 8px rgba(0,0,0,.8); writing-mode: vertical-rl; }
 .map-board { position: relative; margin: 8px 26px 8px 6px; }
 .map-board svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-node {

@@ -2,7 +2,7 @@
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/wahyunp26-source/best-roguelike-deckbuilder-game-20261212-1600-entry/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 [![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/wahyunp26-source/best-roguelike-deckbuilder-game-20261212-1600-entry/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 
-# 🤿 Abyssal Ledger — a roguelike deckbuilder dive
+# 🤿 Abyssal Ledger — 73-card, 3-act roguelike deckbuilder: 24 relics, 18 foes, two-phase boss
 
 The vault of a drowned bank sleeps **1,560 metres** down, guarded by things
 that glow. You are the salvage diver sent to settle its ledger: descend a
@@ -29,12 +29,12 @@ under `game/`, and every sound is synthesized live with WebAudio.
   click a creature. Draw / discard / exhaust piles are always on screen.
 - ⚔️ **Read the intents.** The pill above each foe is exactly what it does
   next turn — block the 12-damage slam, race the buff, eat the small hit.
-- ☠️ **Build a plan.** 37 cards with rarities and upgrades: Venom builds
+- ☠️ **Build a plan.** 73 cards with rarities and upgrades across 3 acts (Sunlit Wrecks → Drowned Bank → Trench of Teeth): Venom builds
   that melt bosses, Block builds that turn defence into damage
   (*Pressure Spike*), Air engines (*Iron Lung*, *The Black Pearl*),
-  Strength scaling, multi-hit harpoons. 12 relics and 6 tonics bend the
+  Strength scaling, multi-hit harpoons. 24 relics and 10 tonics bend the
   rules further.
-- 👑 **Settle the ledger.** Beat the Mother of Pearls for the win screen and
+- 👑 **Settle the ledger.** Beat the two-phase Mother of Pearls (she enrages at half health) for the win screen and
   a dive score. Die, and the deep keeps you — but the seed is shareable, so
   the same dive can be replayed exactly.
 
@@ -53,8 +53,8 @@ Plain ES modules under `game/src/`, one clear job each:
 
 | File | Job |
 | --- | --- |
-| `cards.js` | The 37-card pool, relics and tonics as data; card text is generated from the effect fields |
-| `enemies.js` | The abyssal bestiary: 10 creatures, 3 elites, the boss, their intent patterns |
+| `cards.js` | The 73-card pool, relics and tonics as data; card text is generated from the effect fields |
+| `enemies.js` | The abyssal bestiary: 18 creatures, 6 elites, the two-phase boss, their intent patterns |
 | `art.js` | Every creature, the diver and card icon as hand-drawn inline SVG |
 | `state.js` | One dive: run state, the branching descent chart, loot rolls, events |
 | `combat.js` | The turn engine: Air, piles, damage maths, statuses, enemy turns |

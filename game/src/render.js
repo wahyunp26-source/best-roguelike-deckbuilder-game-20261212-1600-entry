@@ -7,7 +7,7 @@ import { cardDef, describeCard, RARITY, RELIC_BY_ID, POTION_BY_ID, KEYWORDS } fr
 import { intentLabel } from './enemies.js';
 import { heroArt, enemyArt, cardIcon, NODE_ICONS, NODE_LABELS } from './art.js';
 import { canPlay } from './combat.js';
-import { reachableNodes, FLOORS } from './state.js';
+import { reachableNodes, FLOORS, ACTS, actForRow } from './state.js';
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -39,6 +39,10 @@ function statusChips({ block = 0, str = 0, poison = 0, vuln = 0, weak = 0 }, pow
   if (powers.ironlung) chips.push(`<span class="chip power" title="Iron Lung: +1 Air every turn">🫁 +1⚡</span>`);
   if (powers.secondskin) chips.push(`<span class="chip power" title="Second Skin: Block every turn">🐚 ${powers.secondskin}</span>`);
   if (powers.vaultkey) chips.push(`<span class="chip power" title="Vault Key: 3rd card each turn draws 2">🗝️</span>`);
+  if (powers.regen) chips.push(`<span class="chip power" title="Regeneration Rig: heal every turn">💚 +${powers.regen}/turn</span>`);
+  if (powers.storm) chips.push(`<span class="chip power" title="Storm Cell: damage ALL every turn">⛈️ ${powers.storm}/turn</span>`);
+  if (powers.barnacle) chips.push(`<span class="chip power" title="Barnacle Armour: attackers take damage back">🦔 ${powers.barnacle}</span>`);
+  if (powers.interest) chips.push(`<span class="chip power" title="Compound Interest: pearls every turn">🦪 +${powers.interest}/turn</span>`);
   return chips.join('');
 }
 
@@ -85,8 +89,9 @@ export function titleHtml(app) {
           <button class="btn big" data-action="new-run">🤿 &nbsp;BEGIN THE DIVE</button>
           <div class="seed-box"><label>SEED</label><input id="seed-input" value="${esc(app.seedText)}" maxlength="18" spellcheck="false"></div>
         </div>
-        <p class="title-meta">🗺️ Branching descent chart &nbsp;·&nbsp; 🃏 37 cards, relics &amp; tonics &nbsp;·&nbsp;
-          💀 Elites, strange currents, one very large clam<br>
+        <p class="title-meta">🗺️ <b>3 acts</b> — Sunlit Wrecks → Drowned Bank → Trench of Teeth &nbsp;·&nbsp;
+          🃏 <b>73 cards</b> · 🏺 <b>24 relics</b> · 🧪 10 tonics<br>
+          🦑 18 creatures · 💀 6 elites · ❓ 10 strange currents · 👑 two-phase Mother of Pearls<br>
           <b>Mouse + keyboard:</b> click cards, <kbd>1</kbd>–<kbd>9</kbd> to play, <kbd>E</kbd> end turn, <kbd>D</kbd> deck.
           Every dive is seeded — share the seed, share the dive.</p>
       </div>
@@ -139,12 +144,16 @@ export function mapHtml(app) {
         <span><i>💎</i> Sunken Cache — treasure</span>
         <span><i>👑</i> THE VAULT — final boss</span>
       </div>
+      <div class="act-list">
+        ${ACTS.map((a, i) => `<span class="${actForRow(Math.min(run.floor, FLOORS - 1)) === a ? 'act-now' : ''}">${a.icon} ${a.name}<small>${a.depth}</small></span>`).join('')}
+      </div>
       <p class="map-tip">Glowing rooms are within reach. Every path ends at the Vault —
         the only question is what shape you're in when you knock. 🦪</p>
     </div>
     <div class="map-board">
       <svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none">${edges}</svg>
       <div class="depth-meter"></div>
+      ${ACTS.map((a, i) => `<div class="act-band" style="top:${3.5 + (((i * 5) + 2) / FLOORS) * 85}%">${a.icon} ACT ${['I', 'II', 'III'][i]}</div>`).join('')}
       ${nodes}
     </div>
   </div></div>`;
@@ -180,7 +189,7 @@ export function combatHtml(app) {
       ${cardHtml(entry, {
         action: 'card', index: i,
         cls: app.selected === i ? 'selected' : '',
-        unaffordable: !canPlay(combat, entry),
+        unaffordable: !canPlay(combat, entry, run),
         style: `--rot:${rot}deg;--lift:${lift}px`,
       })}
     </div>`;

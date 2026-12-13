@@ -587,12 +587,12 @@ function stageShot(kind) {
   const entry = (id, up = false) => ({ id, up, uid: `shot-${id}-${Math.random()}` });
 
   if (kind === 'map') {
-    run.floor = 6; run.gold = 173; run.hp = 58;
-    run.relics = ['compass', 'venomvial', 'medgel'];
-    run.potions = ['blast', 'med', null];
-    addCards(['barbed', 'aegis', 'venom', 'riptide', 'magnet', 'twin']);
+    run.floor = 8; run.gold = 231; run.hp = 58;
+    run.relics = ['compass', 'venomvial', 'medgel', 'stormlantern', 'goldenhook', 'cardsharp'];
+    run.potions = ['blast', 'med', 'rage'];
+    addCards(['barbed', 'aegis', 'venom', 'riptide', 'magnet', 'twin', 'ledgerblade', 'abyssalmaw']);
     let node = run.map.rows[0][1];
-    for (let row = 0; row <= 5; row++) {
+    for (let row = 0; row <= 7; row++) {
       node.visited = true;
       run.nodeId = node.id;
       const next = node.next.map((id) => run.map.byId[id]);
@@ -601,52 +601,53 @@ function stageShot(kind) {
     app.screen = 'map';
   } else if (kind === 'reward') {
     run.floor = 8; run.gold = 214; run.hp = 47;
-    run.relics = ['compass', 'plating', 'abacus'];
-    run.potions = ['air', 'venomflask', null];
-    addCards(['barbed', 'aegis', 'venom', 'riptide', 'twin', 'current']);
+    run.relics = ['compass', 'plating', 'abacus', 'stormlantern', 'bloodpearl'];
+    run.potions = ['air', 'venomflask', 'doom'];
+    addCards(['barbed', 'aegis', 'venom', 'riptide', 'twin', 'current', 'ledgerblade']);
     app.reward = {
-      kind: 'elite', gold: 84, relic: RELIC_BY_ID.venomvial, potion: 'blast', healed: 0,
-      choices: [{ id: 'maelstrom', up: false }, { id: 'barbed', up: false }, { id: 'current', up: false }],
+      kind: 'elite', gold: 96, relic: RELIC_BY_ID.phoenixfeather, potion: 'blast', healed: 3,
+      choices: [{ id: 'abyssalmaw', up: false }, { id: 'executioner', up: false }, { id: 'pearlcrown', up: false }],
     };
     app.screen = 'reward';
   } else if (kind === 'boss') {
-    run.floor = 13; run.gold = 264; run.maxHp = 86; run.hp = 41;
-    run.relics = ['compass', 'venomvial', 'plating', 'lanterncharm', 'anchorchain'];
-    run.potions = ['venomflask', 'med', 'air'];
-    addCards(['barbed', 'aegis', 'venom', 'riptide', 'twin', 'maelstrom', 'grasp', 'blackpearl', 'current', 'bloom']);
+    run.floor = 15; run.gold = 312; run.maxHp = 94; run.hp = 47;
+    run.relics = ['compass', 'venomvial', 'plating', 'lanterncharm', 'anchorchain', 'stormlantern', 'phoenixfeather', 'cardsharp'];
+    run.potions = ['venomflask', 'med', 'doom'];
+    addCards(['barbed', 'aegis', 'venom', 'riptide', 'twin', 'maelstrom', 'grasp', 'blackpearl', 'current', 'bloom', 'abyssalmaw', 'executioner']);
     const combat = newCombat(run, ['mother', 'eel'], 'boss');
     app.combat = combat;
-    combat.turn = 4; combat.energy = 3; combat.block = 12; combat.str = 2;
-    combat.powers = { secondskin: 4 };
-    combat.hand = [entry('grasp', true), entry('maelstrom'), entry('twin', true), entry('venom', true), entry('blackpearl')];
+    combat.turn = 6; combat.energy = 4; combat.block = 14; combat.str = 3;
+    combat.powers = { secondskin: 4, regen: 3, storm: 4 };
+    combat.hand = [entry('executioner', true), entry('abyssalmaw'), entry('maelstrom'), entry('venom', true), entry('blackpearl'), entry('lastharpoon')];
     combat.drawPile = Array.from({ length: 7 }, () => entry('jab'));
     combat.discardPile = Array.from({ length: 8 }, () => entry('brace'));
     combat.exhaustPile = [entry('oil')];
     const [mother, eel] = combat.enemies;
-    mother.hp = 132; mother.moveIdx = 2; mother.intent = { kind: 'attack', dmg: 8, hits: 3 };
-    mother.poison = 11; mother.vuln = 2;
+    mother.hp = 88; mother.moveIdx = 2; mother.intent = { kind: 'attack', dmg: 11, hits: 3 };
+    mother.poison = 14; mother.vuln = 2; mother.str = 3; mother.enraged = true;
     eel.hp = 14; eel.poison = 9; eel.intent = { kind: 'attack', dmg: 7 };
-    combat.log = ['— Turn 4: your move, diver.', 'Venom eats MOTHER OF PEARLS for 12.', 'The Vault Trembles — she grows stronger.'];
-    app.hint = '👑 ☠️ Venom is melting her — survive the 8×3 slam!';
+    combat.log = ['— Turn 6: your move, diver.', '👑 PHASE 2 — the Mother of Pearls cracks open, furious!', 'Venom eats MOTHER OF PEARLS for 15.'];
+    app.hint = '👑 PHASE 2! ☠️ Venom 14 is melting her — survive the 11×3 slam!';
     app.screen = 'combat';
   } else { // combat, the cover
-    run.floor = 6; run.gold = 187; run.hp = 54;
-    run.relics = ['compass', 'venomvial', 'plating', 'lanterncharm'];
-    run.potions = ['venomflask', 'med', 'air'];
-    addCards(['barbed', 'aegis', 'venom', 'riptide', 'twin', 'current']);
-    const combat = newCombat(run, ['angler', 'crab', 'jelly'], 'combat');
+    run.floor = 7; run.gold = 214; run.hp = 56;
+    run.relics = ['compass', 'venomvial', 'plating', 'lanterncharm', 'stormlantern', 'goldenhook', 'abyssaleye'];
+    run.potions = ['venomflask', 'med', 'rage'];
+    addCards(['barbed', 'aegis', 'venom', 'riptide', 'twin', 'current', 'ledgerblade', 'drainpipe']);
+    const combat = newCombat(run, ['lanternshark', 'teller', 'siren'], 'combat');
     app.combat = combat;
-    combat.turn = 3; combat.energy = 3; combat.block = 9; combat.str = 1;
-    combat.hand = [entry('barbed'), entry('aegis'), entry('twin', true), entry('venom'), entry('riptide')];
+    combat.turn = 3; combat.energy = 3; combat.block = 11; combat.str = 2;
+    combat.powers = { barnacle: 3, interest: 4 };
+    combat.hand = [entry('ledgerblade', true), entry('abyssalmaw'), entry('twin', true), entry('venomcascade'), entry('riptide'), entry('pearlguard')];
     combat.drawPile = Array.from({ length: 8 }, () => entry('jab'));
     combat.discardPile = Array.from({ length: 6 }, () => entry('brace'));
     combat.exhaustPile = [entry('breath')];
-    const [angler, crab, jelly] = combat.enemies;
-    angler.hp = 31; angler.poison = 6; angler.vuln = 1; angler.intent = { kind: 'attack', dmg: 12 };
-    crab.hp = 38; crab.poison = 3; crab.intent = { kind: 'block', block: 9 };
-    jelly.hp = 19; jelly.intent = { kind: 'debuff', poison: 3, label: 'Sting' };
-    combat.log = ['— Turn 3: your move, diver.', 'You play Barbed Line.', 'Venom eats Lantern Angler for 7.'];
-    app.hint = '⚔️ Intent pills show each foe\'s next move — block the 12, race the sting!';
+    const [shark, teller, siren] = combat.enemies;
+    shark.hp = 39; shark.poison = 8; shark.vuln = 1; shark.intent = { kind: 'attack', dmg: 13 };
+    teller.hp = 31; teller.poison = 4; teller.intent = { kind: 'buff', str: 2, label: 'Collects Interest' };
+    siren.hp = 28; siren.weak = 1; siren.intent = { kind: 'debuff', weak: 2, label: 'Siren Song' };
+    combat.log = ['— Turn 3: your move, diver.', 'You play Ledger Blade+ — 🦪 +10 pearls.', 'Venom eats Lantern Shark for 9.'];
+    app.hint = '⚔️ ACT II · Intent pills show each foe\'s next move — block the 13, silence the siren!';
     app.screen = 'combat';
   }
   render();

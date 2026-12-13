@@ -164,6 +164,92 @@ const CREATURES = {
     ${eye(58, 74, 7, '#bfe9ff')}
     <path d="M26 94 q16 10 34 6" stroke="#5f7c8c" stroke-width="5" fill="none" stroke-linecap="round"/>
     ${[70, 96, 122].map((x) => `<path d="M${x} 52 q4 22 -2 40" stroke="#a9c2d1" stroke-width="5" fill="none"/>`).join('')}`),
+  urchin: () => svg(`
+    ${Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2; const x = 100 + Math.cos(a) * 44; const y = 88 + Math.sin(a) * 36; const x2 = 100 + Math.cos(a) * 78; const y2 = 88 + Math.sin(a) * 64; return `<path d="M${x} ${y} L${x2} ${y2}" stroke="#7a4a8c" stroke-width="7" stroke-linecap="round"/>`; }).join('')}
+    <circle cx="100" cy="88" r="46" fill="#4a2c5c"/><circle cx="100" cy="88" r="34" fill="#5d3a73"/>
+    ${eye(84, 82, 6, '#ff8fab')}${eye(116, 82, 6, '#ff8fab')}
+    <path d="M84 106 q16 10 32 0" stroke="#ffd3e2" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+  seahorse: () => svg(`
+    <path d="M128 22 q34 10 26 44 q-6 26 -34 30 q-34 6 -40 34 q-4 24 22 24 q20 0 20 -18" stroke="#e0a83c" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <path d="M128 22 q34 10 26 44" stroke="#ffd166" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M140 18 l22 -10 -4 24z M118 14 l8 -14 10 18z" fill="#c65b47"/>
+    <path d="M84 76 q-34 -18 -44 8 q24 18 48 6z" fill="#3fa7a0"/>
+    ${eye(138, 40, 6)}<circle cx="104" cy="96" r="5" fill="#fff3d6"/><circle cx="92" cy="122" r="5" fill="#fff3d6"/>`),
+  teller: () => svg(`
+    <rect x="52" y="52" width="96" height="88" rx="14" fill="#33505f"/>
+    <rect x="52" y="52" width="96" height="26" rx="12" fill="#c9a24d"/>
+    <circle cx="100" cy="102" r="26" fill="#17384a"/><circle cx="100" cy="102" r="26" fill="none" stroke="#ffd166" stroke-width="5"/>
+    <path d="M100 84 v18 l14 8" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round"/>
+    ${eye(72, 65, 5)}${eye(128, 65, 5)}
+    <path d="M52 96 q-34 4 -40 30 M148 96 q34 4 40 30" stroke="#33505f" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <circle cx="36" cy="128" r="10" fill="#ffd166"/><circle cx="164" cy="128" r="10" fill="#ffd166"/>`),
+  vaultguard: () => svg(`
+    <rect x="46" y="30" width="108" height="112" rx="16" fill="#5b7a8c"/>
+    <rect x="60" y="44" width="80" height="84" rx="12" fill="#33505f"/>
+    <circle cx="100" cy="86" r="30" fill="none" stroke="#c9a24d" stroke-width="9"/>
+    <circle cx="100" cy="86" r="9" fill="#ffd166"/>
+    ${[0, 60, 120, 180, 240, 300].map((d) => { const a = d * Math.PI / 180; return `<path d="M100 86 L${100 + Math.cos(a) * 30} ${86 + Math.sin(a) * 30}" stroke="#c9a24d" stroke-width="7" stroke-linecap="round"/>`; }).join('')}
+    ${eye(76, 56, 5, '#ff6b6b')}${eye(124, 56, 5, '#ff6b6b')}
+    <path d="M46 84 q-30 10 -34 38 M154 84 q30 10 34 38" stroke="#5b7a8c" stroke-width="16" fill="none" stroke-linecap="round"/>`),
+  lanternshark: () => svg(`
+    <path d="M8 92 q54 -46 116 -34 q44 8 68 30 q-26 30 -72 34 q-64 6 -112 -30z" fill="#4a7fd6"/>
+    <path d="M28 100 q70 26 140 -4 q-30 24 -74 24 q-44 0 -66 -20z" fill="#dceeff"/>
+    <path d="M84 60 q10 -34 40 -40 q-2 30 -18 46z" fill="#33549c"/>
+    <path d="M14 92 L-2 62 q30 2 40 22z M14 96 L0 126 q28 -6 38 -24z" fill="#33549c"/>
+    ${[128, 144, 160].map((x) => `<path d="M${x} 104 l6 16 6 -16z" fill="#fff"/>`).join('')}
+    <path d="M150 58 q16 -30 40 -34" stroke="#33549c" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="194" cy="24" r="14" fill="#ffd166" opacity=".35"/><circle cx="194" cy="24" r="7" fill="#ffe9a8"/>
+    ${eye(158, 80, 6, '#ff6b6b')}`),
+  pearlthief: () => svg(`
+    <ellipse cx="100" cy="92" rx="56" ry="44" fill="#2e6f7e"/>
+    <path d="M48 76 q52 -32 104 0 l0 18 q-52 -20 -104 0z" fill="#17384a"/>
+    ${eye(78, 86, 6)}${eye(122, 86, 6)}
+    <path d="M82 116 q18 10 36 0" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M52 108 q-36 16 -30 40 M148 108 q36 16 30 40" stroke="#2e6f7e" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <circle cx="26" cy="142" r="13" fill="#fff6e8"/><circle cx="174" cy="142" r="13" fill="#fff6e8"/>
+    <path d="M70 52 q30 -22 60 0 l-8 -22 q-22 -12 -44 0z" fill="#c65b47"/>`),
+  trenchworm: () => svg(`
+    ${[0, 1, 2, 3, 4].map((i) => `<ellipse cx="${44 + i * 30}" cy="${104 - i * 9}" rx="30" ry="26" fill="${i % 2 ? '#8c5a7d' : '#a9718f'}"/>`).join('')}
+    <circle cx="168" cy="62" r="30" fill="#7a4a68"/>
+    <path d="M146 66 q22 20 44 0 q-6 24 -22 24 q-16 0 -22 -24z" fill="#3a2436"/>
+    ${[152, 166, 180].map((x) => `<path d="M${x} 72 l5 14 5 -14z" fill="#f2ead8"/>`).join('')}
+    ${eye(156, 48, 5, '#ff8fab')}${eye(182, 48, 5, '#ff8fab')}
+    <circle cx="70" cy="86" r="5" fill="#ffd3e2"/><circle cx="104" cy="76" r="5" fill="#ffd3e2"/>`),
+  siren: () => svg(`
+    <path d="M100 128 q-44 10 -58 26 q40 6 58 -10 q18 16 58 10 q-14 -16 -58 -26z" fill="#3fa7a0"/>
+    <path d="M78 62 q22 -14 44 0 l8 66 q-30 14 -60 0z" fill="#5fd6cc"/>
+    <circle cx="100" cy="44" r="28" fill="#f2c9d8"/>
+    <path d="M72 44 q-6 -40 28 -44 q34 4 28 44 q14 34 -4 52 q-4 -30 -24 -34 q-20 4 -24 34 q-18 -18 -4 -52z" fill="#7a4a8c"/>
+    ${eye(88, 46, 5, '#ff8fab')}${eye(112, 46, 5, '#ff8fab')}
+    <path d="M90 62 q10 8 20 0" stroke="#c65b8c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M76 76 q-34 8 -42 34 M124 76 q34 8 42 34" stroke="#f2c9d8" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <circle cx="34" cy="112" r="5" fill="#ffd166"/><circle cx="166" cy="112" r="5" fill="#ffd166"/>`),
+  kraken: () => svg(`
+    ${[-64, -38, -12, 14, 40, 66].map((dx, i) => `<path d="M${100 + dx * 0.5} 96 q${dx} 18 ${dx * 1.15} ${44 + (i % 2) * 10}" stroke="#7a3a5c" stroke-width="17" fill="none" stroke-linecap="round"/>`).join('')}
+    <path d="M44 96 q0 -72 56 -72 q56 0 56 72 q-28 16 -56 16 q-28 0 -56 -16z" fill="#9c4a73"/>
+    <path d="M62 62 q10 -28 38 -32" stroke="#d98cb3" stroke-width="10" fill="none" stroke-linecap="round"/>
+    ${eye(78, 80, 7, '#ffd166')}${eye(122, 80, 7, '#ffd166')}
+    <path d="M82 104 q18 12 36 0" stroke="#5c2a44" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="64" cy="48" r="6" fill="#ffd3e2"/><circle cx="136" cy="42" r="6" fill="#ffd3e2"/>`),
+  banker: () => svg(`
+    <rect x="58" y="58" width="84" height="84" rx="14" fill="#26324a"/>
+    <path d="M84 58 l16 26 16 -26 l-6 84 h-20z" fill="#e8eef4"/>
+    <path d="M100 84 l-7 34 7 16 7 -16z" fill="#c0392b"/>
+    <circle cx="100" cy="38" r="27" fill="#d9c8a8"/>
+    <rect x="66" y="8" width="68" height="12" rx="5" fill="#171f30"/><rect x="78" y="-16" width="44" height="28" rx="5" fill="#171f30"/>
+    ${eye(88, 40, 5, '#ffd166')}${eye(112, 40, 5, '#ffd166')}
+    <path d="M86 56 q14 8 28 0" stroke="#8a6a3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M58 84 q-36 10 -42 42 M142 84 q36 10 42 42" stroke="#26324a" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="22" cy="128" r="12" fill="#ffd166"/><circle cx="178" cy="128" r="12" fill="#ffd166"/>`),
+  anglerking: () => svg(`
+    <path d="M92 40 q2 -36 44 -44" stroke="#6b2a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="142" cy="0" r="20" fill="#ff6b6b" opacity=".3"/><circle cx="142" cy="0" r="10" fill="#ffb3b3"/>
+    <ellipse cx="98" cy="98" rx="78" ry="56" fill="#6b2a3a"/>
+    <path d="M28 80 q70 -36 140 0 q-12 28 -70 28 q-58 0 -70 -28z" fill="#8c3a4e"/>
+    <path d="M62 44 l10 -26 14 20 12 -30 12 30 14 -20 10 26 q-36 12 -72 0z" fill="#ffd166"/>
+    ${[46, 70, 94, 118, 142].map((x) => `<path d="M${x} 108 l8 24 8 -24z" fill="#f2ead8"/>`).join('')}
+    ${eye(56, 76, 7, '#ff6b6b')}${eye(140, 76, 7, '#ff6b6b')}
+    <path d="M24 112 q-22 12 -26 34 q24 2 38 -16z M172 112 q22 12 26 34 q-24 2 -38 -16z" fill="#4e1e2b"/>`),
   mother: () => svg(`
     <path d="M100 128 q-84 6 -92 -44 q-4 -44 40 -58 q24 26 52 26 q28 0 52 -26 q44 14 40 58 q-8 50 -92 44z" fill="#8e5a7d"/>
     <path d="M100 52 q-52 -44 -86 -22 q-16 12 -6 30 q40 -8 92 -8z" fill="#a9718f"/>
